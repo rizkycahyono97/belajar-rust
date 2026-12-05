@@ -298,3 +298,118 @@ fn clone() {
 
     println!("{} {}", name1, name2);
 }
+
+// ===============================
+// ====== Ownership =====
+// ===============================
+#[test]
+fn if_expression() {
+    let value = 4;
+    let result: &str = if value < 5 {
+        "Bad"
+    } else if value >= 10 {
+        "Standard"
+    } else {
+        "Good"
+    };
+
+    println!("{}", result);
+}
+
+// ===============================
+// ====== Looping =====
+// ===============================
+
+#[test]
+fn loop_label() {
+    let mut number = 1;
+
+    'outer: loop {
+        let mut i = 1;
+
+        loop {
+            if number > 10 {
+                break 'outer;
+            }
+
+            println!("{} X {} = {}", number, i, number *  i);
+
+            i += 1;
+            if i > 10 {
+                break;
+            }
+        }
+
+        number += 1;
+    }
+}
+
+#[test]
+fn while_loop() {
+    let mut counter = 0;
+
+    while counter <= 10 {
+        if counter % 2 == 0 {
+            println!("Counter: {}", counter);
+        }
+
+        counter += 1;
+    }
+}
+
+#[test]
+fn array_iteration() {
+    let mut index = 0;
+    let array: [&str; 5] = ["A", "B", "C", "D", "E"];
+
+    while index < array.len() {
+        println!("Value: {}", array[index]);
+
+        index += 1;
+    }
+}
+
+#[test] 
+fn array_iteration_for_loop() {
+    let array: [&str; 5] = ["A", "B", "C", "D", "E"];
+
+    for value in array {
+        println!("Value: {}", value)
+    }
+}
+
+#[test]
+fn range_exclusive() {
+    let range = 0..5; // dari 0 sampai 4 menghitungnnya
+    println!("Start {}", range.start);
+    println!("End {}", range.end);
+
+    let array: [&str; 5] = ["A", "B", "C", "D", "E"];
+
+    for i in range {
+        println!("{}", array[i]);
+    }
+
+    //bisa juga
+    for i in 0..5 {
+        println!("{}", array[i]);
+    }
+}
+
+#[test]
+fn range_inclusif() {
+    let range = 0..=4; // dari 0 sampai 4 menghitungnnya
+    println!("Start {}", range.start());
+    println!("End {}", range.end());
+
+    let array: [&str; 5] = ["A", "B", "C", "D", "E"];
+
+    for i in range {
+        println!("{}", array[i]);
+    }
+
+    //bisa juga
+    for i in 0..=4 {
+        println!("{}", array[i]);
+    }
+}
