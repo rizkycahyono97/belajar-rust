@@ -413,3 +413,200 @@ fn range_inclusif() {
         println!("{}", array[i]);
     }
 }
+
+// ===============================
+// ====== Function =====
+// ===============================
+// return
+pub fn factorial_loop(n: i32) -> i32 {
+    if n < 1 {
+        return 0;
+    }
+
+    let mut result = 1;
+    for i in 1..=n {
+        result *= i;
+    }
+
+    result
+}
+
+#[test]
+fn test_factorial_loop() {
+    let result = factorial_loop(5);
+    println!("{}", result);
+
+}
+
+// recursive function
+pub fn print_text(value: String, times: u32) {
+    if times == 0 {
+        return 
+    } else {
+        println!("{}", value)
+    }
+
+    print_text(value, times - 1);
+}
+
+#[test]
+fn test_print_text() {
+    print_text(String::from("RIZKY"), 10);
+}
+
+pub fn factorial_recursive(n: u32) -> u32 {
+    if n <= 1 {
+        return 1
+    }
+
+    n * factorial_recursive(n - 1)
+}
+
+#[test]
+fn test_recursive_factorial() {
+    let result = factorial_recursive(5);
+    println!("{}", result);
+}
+
+// ===============================
+// ====== Ownership Function =====
+// ===============================
+pub fn print_number(number: i32) {
+    let _ = number;
+}
+
+pub fn hi(name: String) {
+    let _ = name;
+}
+
+#[test]
+fn test_hi() {
+    let number = 10;
+    print_number(number);
+    println!("{}", number); // number masih bisa diakses karena stack, tidak berpindah ownership, seperti copy
+
+    // berpindah ownership karena di heap
+    let name = String::from("Rizky");
+    hi(name);
+    // println!("{}", name); //name tidak bisa diakses karena berpindah ownership ke parameter name function hi 
+}
+
+// ===============================
+// ====== return value Ownership  =====
+// ===============================
+pub fn full_name(first_name: String, last_name: String) -> String {
+    format!("{} {}", first_name, last_name)
+}
+
+#[test]
+fn test_full_name() {
+    let first_name = String::from("Rizky");
+    let last_name = String::from("Cahyono");
+    let full_name = full_name(first_name, last_name); //return function full_name, berpindah ownership ke full_name
+
+    println!("{}", full_name);
+    // println!("{}", first_name); // error, karena first_name sudah berpindah ownership, ke full_name
+    // println!("{}", last_name);
+}
+
+// jika tidak ingin hilang ownershipnya bisa seperti ini
+pub fn full_name2(first_name: String, last_name: String) -> (String, String, String) {
+    let full_name = format!("{} {}", first_name, last_name);
+
+    (first_name, last_name, full_name)  //kembalikan semua data parameternnya
+}
+
+#[test]
+fn test_full_name2() {
+    let first_name = String::from("Rizky");
+    let last_name = String::from("Cahyono");
+
+    let (first_name, last_name, full_name) = full_name2(first_name, last_name); 
+
+    println!("{}", full_name);
+    println!("{}", first_name);
+    println!("{}", last_name);
+}
+
+
+// ===============================
+// ====== References  =====
+// ===============================
+pub fn full_name3(first_name: &String, last_name: &String) -> String {
+    format!("{} {}", first_name, last_name)
+}
+
+#[test]
+fn test_full_name3() {
+    let first_name = String::from("Rizky");
+    let last_name = String::from("Cahyono");
+    let full_name = full_name3(&first_name, &last_name); //reference 
+
+    println!("{}", full_name);
+    println!("{}", first_name);
+    println!("{}", last_name);
+}
+
+// ===============================
+// ====== Borrowing  =====
+// ===============================
+// pub fn change_value(value: &String) {
+//     // value.push_str("Test");  // default references data tidak bisa diubah
+// }
+
+// mutable references
+pub fn change_value(value: &mut String) {
+    value.push_str("Test");
+}
+
+#[test]
+fn test_change_value() {
+    let mut value = String::from("Rizky");
+
+    let value_borrow: &mut String = &mut value;
+
+    change_value(value_borrow);
+    change_value(value_borrow);
+    change_value(value_borrow);
+
+    change_value(&mut value);
+    change_value(&mut value);
+    change_value(&mut value);
+
+
+    println!("{}", value);
+}
+
+// ===============================
+// ====== Dangling  =====
+// ===============================
+pub fn get_full_name(first_name: &String, last_name: &String) -> String {
+    let name = format!("{} {}", first_name, last_name);
+    return name;
+}
+
+#[test]
+fn test_get_full_name() {
+    let first_name = String::from("Rizky");
+    let last_name = String::from("Cahyono");
+    let full_name = get_full_name(&first_name, &last_name);
+
+    println!("{}", full_name);
+    println!("{}", first_name); 
+    println!("{}", last_name);
+}
+
+// ===============================
+// ====== Slice  =====
+// ===============================
+
+
+
+
+
+
+
+
+
+
+
